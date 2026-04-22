@@ -1,5 +1,6 @@
 import argparse
 import numpy as np
+import time
 
 from src.methods.dummy_methods import DummyClassifier
 from src.methods.logistic_regression import LogisticRegression
@@ -20,6 +21,7 @@ def main(args):
                           of this file). Their value can be accessed as "args.argument".
     """
 
+    start_time = time.time()
 
     dataset_path = args.data_path
     if not os.path.exists(dataset_path):
@@ -106,6 +108,9 @@ def main(args):
         raise ValueError(f"Unknown task: {args.task}")
 
     ### WRITE YOUR CODE HERE if you want to add other outputs, visualization, etc.
+
+    end_time = time.time()
+    print(f"Total execution time: {end_time - start_time:.2f} seconds")
 
 
 if __name__ == "__main__":

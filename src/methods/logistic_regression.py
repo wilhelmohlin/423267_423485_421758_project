@@ -35,26 +35,29 @@ class LogisticRegression(object):
             pred_labels (np.array): target of shape (N,)
         """
 
-        y = label_to_onehot(training_labels)
+        y = label_to_onehot(training_labels) # transform the numeric labels to one-hot encoding to enable multi-class classification
 
-        W = np.zeros((training_data.shape[1], y.shape[1]))
+        W = np.zeros((training_data.shape[1], y.shape[1])) # initialize the weights with the correct shape (D, C) where C is the number of classes (3 in our case)
 
+        # define the logistic sigmoid function
         def sigmoid(x):
             return 1 / (1 + np.exp(-x))
         
+        # define the gradient of the loss function with respect to the weights W, as presented in class
         def grad_loss_fn(X, y, y_pred):
             return X.T @ (y_pred - y)
         
+        # iteratively update the weights using gradient descent until convergence (frobenius norm less than specified threshold) or until reaching the maximum number of iterations
         for i in range(self.max_iters):
-            y_pred = sigmoid(W.T @ training_data.T).T
+            y_pred = sigmoid(training_data @ W)
             dW = self.lr * grad_loss_fn(training_data, y, y_pred)
             W -= dW
             if np.linalg.norm(dW) < self.break_threshold:
                 break
 
-        self.W = W
+        self.W = W # save the learned weights in the object for later use in prediction
 
-        pred_labels = np.argmax(sigmoid(W.T @ training_data.T), axis=0)
+        pred_labels = np.argmax(sigmoid(training_data @ W), axis=1) # predice the class labels for the training data using the learned W
         return pred_labels
 
     def predict(self, test_data):
@@ -67,9 +70,11 @@ class LogisticRegression(object):
             pred_labels (np.array): labels of shape (N,)
         """
 
+        # define the logistic sigmoid function
         def sigmoid(x):
             return 1 / (1 + np.exp(-x))
         
-        pred_labels = np.argmax(sigmoid(self.W.T @ test_data.T), axis=0)
+        # predict the class labels for the test data using the learned W
+        pred_labels = np.argmax(sigmoid(test_data @ self.W), axis=1)
 
         return pred_labels

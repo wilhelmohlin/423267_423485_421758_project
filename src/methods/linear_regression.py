@@ -27,9 +27,11 @@ class LinearRegression(object):
             pred_labels (np.array): target of shape (N,)
         """
         
+        # solve the normal equations to find W in closed form, as presented in class
         W = np.linalg.solve(training_data.T @ training_data, training_data.T @ training_labels)
-        pred_labels = training_data @ W
+        pred_labels = training_data @ W # predict the regression targets for the training data using the learned W
 
+        # save the learned weights in the object for later use in prediction
         self.W = W
 
         return pred_labels
@@ -43,5 +45,5 @@ class LinearRegression(object):
         Returns:
             pred_labels (np.array): labels of shape (N,)
         """
-        pred_labels = test_data @ self.W
+        pred_labels = test_data @ self.W # predict the regression targets for the test data using the learned W
         return pred_labels
