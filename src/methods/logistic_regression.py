@@ -53,8 +53,10 @@ class LogisticRegression(object):
             dW = self.lr * grad_loss_fn(training_data, y, y_pred)
             W -= dW
             if np.linalg.norm(dW) < self.break_threshold:
+                print(f"number of iterations: {i}")
                 break
-
+        else:
+            print("Maximum number of iterations reached.")
         self.W = W # save the learned weights in the object for later use in prediction
 
         pred_labels = np.argmax(sigmoid(training_data @ W), axis=1) # predice the class labels for the training data using the learned W
